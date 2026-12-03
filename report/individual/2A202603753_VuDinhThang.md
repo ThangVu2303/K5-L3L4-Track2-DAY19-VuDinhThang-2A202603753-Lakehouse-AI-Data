@@ -6,7 +6,7 @@
 - MSSV: 2A202603753
 - Lớp: K5 · L3/L4 · Track2 · Day19
 - Repo bài nộp: K5-L3L4-Track2-DAY19-VuDinhThang-2A202603753-Lakehouse-AI-Data
-- Commit được nộp: **[ĐIỀN]** sau lần commit cuối
+- Commit được nộp: nội dung báo cáo `70f065b`; commit cuối là HEAD của `main`
 - Môi trường: Python 3.11.9, Windows 11, numpy 2.0.2, pytest 8.4.2
 
 ## 2. Tóm tắt cách làm
@@ -174,7 +174,7 @@ Diễn biến thực tế:
 
 - **Công cụ:** Claude Code.
 - **Code:** Claude Code viết phần thân cả 7 TODO trong `template.py` theo yêu cầu của tôi: `build_run_manifest`, `run_time_travel_proof` (M1), `run_direct_vs_catalog_drill` (M2), `run_delete_but_still_there_drill` (M3), `reembed_incremental` (M4), `run_partition_pruning_drill` (M5), `run_v2_to_v3_upgrade_drill` (S1), và ba hàm phụ `_resolve_base_dir`, `_load_chunks`, `_text_of`. Phần `run_hash_keyed_reembed_drill` được đề nối sẵn.
-- **Môi trường và bằng chứng:** Claude Code tạo `.venv`, cài dependencydependency chạy test, tạo log và `run_manifest.json` trong `lab/results`, và tạo các commit theo milestone. Claude Code chạy lại `check_frozen.py`, pytest và các hàm drill để lấy số liệu đối chiếu để viết báo cáo.
+- **Môi trường và bằng chứng:** Claude Code tạo `.venv`, cài dependency, chạy test, tạo log và `run_manifest.json` trong `lab/results`, và tạo các commit theo milestone. Claude Code chạy lại `check_frozen.py`, pytest và các hàm drill để lấy số liệu đối chiếu để viết báo cáo.
 
 ## 7. Tài liệu tham khảo
 
