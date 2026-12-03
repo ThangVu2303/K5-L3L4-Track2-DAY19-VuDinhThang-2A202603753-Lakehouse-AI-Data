@@ -139,12 +139,33 @@ def run_direct_vs_catalog_drill(warehouse_dir: Optional[Path] = None) -> Dict[st
         - catalog_count_after_write: int
         - catalog_snapshot_advanced: bool
     """
-    _ = warehouse_dir
+    catalog = LocalIcebergCatalog(_resolve_base_dir(warehouse_dir))
+    table = catalog.create_table("logix.policy_chunks", format_version=2)
+    snap_before, _ = table.append_rows(_load_chunks("logix_corpus_v1.json"))
+
+    extra_text = "Chunk bo sung de kiem tra ghi qua catalog."
+    extra_chunk = {
+        "chunk_id": "CHUNK-EXTRA-01",
+        "text": extra_text,
+        "chunk_hash": compute_chunk_hash(extra_text),
+    }
+
+    direct_reader = DirectPathTableReader(table.metadata_path)
+    direct_rows = direct_reader.read_rows()
+    try:
+        direct_reader.write_rows([extra_chunk])
+        direct_write_blocked = False
+    except PermissionError:
+        direct_write_blocked = True
+
+    cat_table = catalog.load_table("logix.policy_chunks")
+    snap_after, _ = cat_table.append_rows([extra_chunk])
+
     return {
-        "direct_read_count": 0,
-        "direct_write_blocked": False,
-        "catalog_count_after_write": 0,
-        "catalog_snapshot_advanced": False,
+        "direct_read_count": len(direct_rows),
+        "direct_write_blocked": direct_write_blocked,
+        "catalog_count_after_write": len(cat_table.read_rows()),
+        "catalog_snapshot_advanced": snap_after > snap_before,
     }
 
 
